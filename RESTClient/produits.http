@@ -1,0 +1,8 @@
+### Liste des produits
+GET http://localhost/php-rest-api-products/api/produits
+Accept: application/json
+### Un produit
+GET http://localhost/php-rest-api-products/api/produits/1
+Accept: application/json
+### Un produit absent
+GET http://localhost/php-rest-api-products/api/produits/999999

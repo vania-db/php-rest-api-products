@@ -1,4 +1,4 @@
-Options -Indexes
+Options -Indexes -MultiViews
 RewriteEngine On
 RewriteRule ^produits/?$ produits.php [L]
 RewriteRule ^produits/([0-9]+)/?$ produits.php?id=$1 [L]

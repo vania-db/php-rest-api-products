@@ -9,7 +9,7 @@ echo json_encode($data, JSON_UNESCAPED_UNICODE);
 }
 exit;
 }
-respond(200, ['message' => 'API operationnelle']);
+
 
 function getProducts(PDO $pdo): void
 {
