@@ -70,6 +70,19 @@ return [
 }
 
 
+function addProduct(PDO $pdo): void
+{
+$data = validateProduct(readProduct());
+$sql = 'INSERT INTO produit (name, description, price, category_id)
+VALUES (:name, :description, :price, :category_id)';
+$stmt = $pdo->prepare($sql);
+$stmt->execute($data);
+$id = (int) $pdo->lastInsertId();
+header('Location: /api/produits/' . $id);
+respond(201, ['id' => $id, 'message' => 'Produit ajoute']);
+}
+
+
 try {
 require __DIR__ . '/db_connect.php';
 $method = $_SERVER['REQUEST_METHOD'];
@@ -80,8 +93,12 @@ $id = filter_var($_GET['id'], FILTER_VALIDATE_INT,
 if ($id === false) {
 respond(400, ['message' => 'Identifiant invalide']);
 }
+
+
 }
 switch ($method) {
+
+
 case 'GET':
 if ($id === null) {
 getProducts($pdo);
@@ -89,6 +106,18 @@ getProducts($pdo);
 getProduct($pdo, $id);
 }
 break;
+
+
+case 'POST':
+if ($id !== null) {
+header('Allow: GET, PUT, DELETE');
+respond(405, ['message' => 'Methode non autorisee']);
+}
+addProduct($pdo);
+break;
+
+
+
 default:
 header('Allow: ' . ($id === null ? 'GET, POST' : 'GET, PUT, DELETE'));
 respond(405, ['message' => 'Methode non autorisee']);
