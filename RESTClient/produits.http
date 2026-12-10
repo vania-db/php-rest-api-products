@@ -6,3 +6,15 @@ GET http://localhost/php-rest-api-products/api/produits/1
 Accept: application/json
 ### Un produit absent
 GET http://localhost/php-rest-api-products/api/produits/999999
+
+
+### Ajouter un produit
+POST http://localhost/api/produits
+Content-Type: application/json
+
+{
+"name": "PEC",
+"description": "Pencil 2H",
+"price": 2.25,
+"category_id": 9
+}
