@@ -22,6 +22,7 @@ Content-Type: application/json
 ### Modifier le produit 1
 PUT http://localhost/php-rest-api/api/produits/1
 Content-Type: application/json
+
 {
 "name": "MAC",
 "description": "Ordinateur portable",
