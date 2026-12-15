@@ -107,3 +107,115 @@ Content-Type: application/json
 GET {{baseUrl}}/route-inconnue
 
 
+### ---TEST Complet ---
+
+@baseUrl = http://localhost/php-rest-api-products/api/produits
+
+###-Tests GET-
+### 1. GET collection
+GET {{baseUrl}}
+
+
+### 2. GET produit présent
+GET {{baseUrl}}/1
+
+
+### 3. GET produit absent
+GET {{baseUrl}}/99999
+
+###-Tests POST-
+### 4. POST valide
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "name": "Produit de test",
+    "description": "Test API REST",
+    "price": 49.99,
+    "category_id": 2
+}
+
+
+### 5. POST avec JSON mal formé
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "name": "Produit incorrect",
+    "price":
+
+
+### 6. POST avec prix négatif
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "name": "Produit négatif",
+    "description": "Test prix négatif",
+    "price": -50,
+    "category_id": 2
+}
+
+
+### 7. POST en text/plain
+POST {{baseUrl}}
+Content-Type: text/plain
+
+Ceci est un texte et non du JSON.
+
+
+### 8. POST sur /produits/1
+POST {{baseUrl}}/1
+Content-Type: application/json
+
+{
+    "name": "Produit interdit",
+    "description": "Test méthode",
+    "price": 20,
+    "category_id": 2
+}
+
+
+###-Tests PUT-
+### 9. PUT valide
+PUT {{baseUrl}}/1
+Content-Type: application/json
+
+{
+    "name": "Produit modifié",
+    "description": "Modification par API",
+    "price": 89.99,
+    "category_id": 2
+}
+
+
+### 10. PUT sans identifiant
+PUT {{baseUrl}}
+Content-Type: application/json
+
+{
+    "name": "Test sans identifiant",
+    "description": "Test erreur",
+    "price": 20,
+    "category_id": 2
+}
+
+
+###-Tests DELETE-
+### 11. DELETE existant
+DELETE {{baseUrl}}/1
+
+
+### 12. DELETE absent
+DELETE {{baseUrl}}/99999
+
+
+"""-Test PATCH-
+### 13. PATCH collection
+PATCH {{baseUrl}}
+Content-Type: application/json
+
+{
+    "name": "Test PATCH"
+}
+
