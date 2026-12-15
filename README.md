@@ -55,14 +55,9 @@ php-rest-api-products/
 │
 ├── RESTClient/
 │   └── produits.http
-│
-├── config.example.php
-├── config.local.php
 ├── .gitignore
 └── README.md
 ```
-
-*Les fichiers de configuration locale sont à créer et à adapter à l'environnement de développement.*
 
 ## Installation et configuration
 
