@@ -18,3 +18,13 @@ Content-Type: application/json
 "price": 2.25,
 "category_id": 9
 }
+
+### Modifier le produit 1
+PUT http://localhost/php-rest-api/api/produits/1
+Content-Type: application/json
+{
+"name": "MAC",
+"description": "Ordinateur portable",
+"price": 9658.00,
+"category_id": 2
+}

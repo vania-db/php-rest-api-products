@@ -46,6 +46,7 @@ respond(400, ['message' => 'Objet JSON attendu']);
 }
 return $data;
 }
+
 function validateProduct(array $data): array
 {
 $name = $data['name'] ?? null;
@@ -82,6 +83,22 @@ header('Location: /api/produits/' . $id);
 respond(201, ['id' => $id, 'message' => 'Produit ajoute']);
 }
 
+function updateProduct(PDO $pdo, int $id): void
+{
+$data = validateProduct(readProduct());
+$stmt = $pdo->prepare('SELECT id FROM produit WHERE id = :id');
+$stmt->execute(['id' => $id]);
+if ($stmt->fetch() === false) {
+respond(404, ['message' => 'Produit introuvable']);
+}
+$sql = 'UPDATE produit SET name = :name,
+description = :description, price = :price,
+category_id = :category_id WHERE id = :id';
+$stmt = $pdo->prepare($sql);
+$data['id'] = $id;
+$stmt->execute($data);
+respond(200, ['message' => 'Produit mis a jour']);
+}
 
 try {
 require __DIR__ . '/db_connect.php';
@@ -116,7 +133,13 @@ respond(405, ['message' => 'Methode non autorisee']);
 addProduct($pdo);
 break;
 
-
+case 'PUT':
+if ($id === null) {
+header('Allow: GET, POST');
+respond(405, ['message' => 'Methode non autorisee']);
+}
+updateProduct($pdo, $id);
+break;
 
 default:
 header('Allow: ' . ($id === null ? 'GET, POST' : 'GET, PUT, DELETE'));
