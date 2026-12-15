@@ -34,3 +34,76 @@ Content-Type: application/json
 DELETE http://localhost/php-rest-api-products/api/produits/4
 ### Verifier la disparition
 GET http://localhost/php-rest-api-products/api/produits/4
+
+
+
+
+###--- Vérifier le fonctionnement de l’API---
+
+###Vérifie que le URL de base est toujours la même
+@baseUrl = http://localhost/php-rest-api-products/api/produits
+
+
+### GET - Tous les produits
+GET {{baseUrl}}
+
+### GET - Produit numéro 1
+GET {{baseUrl}}/1
+
+### POST - Ajouter un produit
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "name": "Clavier mécanique",
+    "description": "Clavier USB",
+    "price": 59.99,
+    "category_id": 2
+}
+
+### PUT - Modifier un produit
+PUT {{baseUrl}}/1
+Content-Type: application/json
+
+{
+    "name": "Clavier mécanique modifié",
+    "description": "Clavier USB rétroéclairé",
+    "price": 79.99,
+    "category_id": 2
+}
+
+### DELETE - Supprimer un produit
+DELETE {{baseUrl}}/1
+
+
+###-Tester aussi les erreurs-
+
+### ERREUR 1 - Produit inexistant
+GET {{baseUrl}}/99999
+
+
+### ERREUR 2 - Modification d'un produit inexistant
+PUT {{baseUrl}}/99999
+Content-Type: application/json
+
+{
+    "name": "Produit test",
+    "description": "Test erreur",
+    "price": 25.00,
+    "category_id": 2
+}
+
+
+### ERREUR 3 - Données manquantes
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "name": "Produit incomplet"
+}
+
+
+### ERREUR 4 - Route inexistante
+GET {{baseUrl}}/route-inconnue
+
+
