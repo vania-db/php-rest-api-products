@@ -29,3 +29,8 @@ Content-Type: application/json
 "price": 9658.00,
 "category_id": 2
 }
+
+### Supprimer le produit de test
+DELETE http://localhost/api/produits/4
+### Verifier la disparition
+GET http://localhost/api/produits/4
