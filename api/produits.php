@@ -79,7 +79,7 @@ VALUES (:name, :description, :price, :category_id)';
 $stmt = $pdo->prepare($sql);
 $stmt->execute($data);
 $id = (int) $pdo->lastInsertId();
-header('Location: /api/produits/' . $id);
+header('Location: /php-rest-api-products/api/produits/' . $id);
 respond(201, ['id' => $id, 'message' => 'Produit ajoute']);
 }
 

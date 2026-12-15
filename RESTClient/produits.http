@@ -9,7 +9,7 @@ GET http://localhost/php-rest-api-products/api/produits/999999
 
 
 ### Ajouter un produit
-POST http://localhost/api/produits
+POST http://localhost/php-rest-api-products/api/produits
 Content-Type: application/json
 
 {
@@ -31,6 +31,6 @@ Content-Type: application/json
 }
 
 ### Supprimer le produit de test
-DELETE http://localhost/api/produits/4
+DELETE http://localhost/php-rest-api-products/api/produits/4
 ### Verifier la disparition
-GET http://localhost/api/produits/4
+GET http://localhost/php-rest-api-products/api/produits/4
