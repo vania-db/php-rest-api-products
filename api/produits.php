@@ -100,6 +100,16 @@ $stmt->execute($data);
 respond(200, ['message' => 'Produit mis a jour']);
 }
 
+function deleteProduct(PDO $pdo, int $id): void
+{
+$stmt = $pdo->prepare('DELETE FROM produit WHERE id = :id');
+$stmt->execute(['id' => $id]);
+if ($stmt->rowCount() === 0) {
+respond(404, ['message' => 'Produit introuvable']);
+}
+respond(204);
+}
+
 try {
 require __DIR__ . '/db_connect.php';
 $method = $_SERVER['REQUEST_METHOD'];
@@ -140,6 +150,15 @@ respond(405, ['message' => 'Methode non autorisee']);
 }
 updateProduct($pdo, $id);
 break;
+
+case 'DELETE':
+if ($id === null) {
+header('Allow: GET, POST');
+respond(405, ['message' => 'Methode non autorisee']);
+}
+deleteProduct($pdo, $id);
+break;
+
 
 default:
 header('Allow: ' . ($id === null ? 'GET, POST' : 'GET, PUT, DELETE'));
